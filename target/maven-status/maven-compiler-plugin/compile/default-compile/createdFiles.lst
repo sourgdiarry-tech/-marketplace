@@ -1,0 +1,7 @@
+com\marketplace\modele\Commande.class
+com\marketplace\ui\MainApp.class
+com\marketplace\modele\Utilisateur.class
+com\marketplace\dao\Connexion.class
+com\marketplace\modele\Offre.class
+com\marketplace\modele\Produit.class
+com\marketplace\dao\UtilisateurDAO.class

@@ -1,20 +1,23 @@
-package com.marketplace.ui;
-import com.marketplace.dao.UtilisateurDAO;
-import com.marketplace.modele.Utilisateur;
+package com.marketplace;
+
+import java.util.List;
+
+import com.marketplace.dao.ProduitDAO;
+import com.marketplace.modele.Produit;
 
 public class MainApp {
-    public static void main(String[] args) {
-        UtilisateurDAO dao = new UtilisateurDAO();
+    publ=ic static void main(String[] args) {
+        ProduitDAO dao = new ProduitDAO();
 
-        // Test CONNEXION avec Awa
-        String emailTest = "awa2@test.com";
-      String motDePasseTest = "1234";
+        // 1. On crée un produit test
+        Produit p = new Produit("iPhone 13", "Très bon état", 250000, 1);
+        boolean ok = dao.ajouterProduit(p);
+        System.out.println("Produit ajouté ? " + ok);
 
-        Utilisateur u = dao.trouverParEmail(emailTest);
-        if (u != null && u.getMotDePasse().equals(motDePasseTest)) {
-            System.out.println("CONNEXION REUSSIE ! Bienvenue " + u.getNom());
-        } else {
-            System.out.println("ECHEC CONNEXION : email ou mot de passe incorrect");
+        // 2. On liste tous les produits
+        List<Produit> liste = dao.listerProduits();
+        for (Produit prod : liste) {
+            System.out.println(prod.getId() + " - " + prod.getNom() + " : " + prod.getPrix());
         }
     }
 }

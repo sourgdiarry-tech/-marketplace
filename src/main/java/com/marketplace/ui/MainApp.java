@@ -1,4 +1,4 @@
-package com.marketplace;
+package com.marketplace.ui;
 
 import java.util.List;
 
@@ -6,7 +6,7 @@ import com.marketplace.dao.ProduitDAO;
 import com.marketplace.modele.Produit;
 
 public class MainApp {
-    publ=ic static void main(String[] args) {
+    public static void main(String[] args) {
         ProduitDAO dao = new ProduitDAO();
 
         // 1. On crée un produit test

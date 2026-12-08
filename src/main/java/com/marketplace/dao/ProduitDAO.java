@@ -12,7 +12,7 @@ public class ProduitDAO {
 
     public boolean ajouterProduit(Produit p) {
         try (Connection c = Connexion.getConnection()) {
-            String sql = "INSERT INTO produit (nom, description, prix, vendeur_id) VALUES (?, ?, ?, ?)";
+            String sql = "INSERT INTO produit (titre, description, prix, vendeur_id) VALUES (?, ?, ?, ?)";
             PreparedStatement ps = c.prepareStatement(sql);
             ps.setString(1, p.getNom());
             ps.setString(2, p.getDescription());
@@ -35,7 +35,7 @@ public class ProduitDAO {
             while (rs.next()) {
                 Produit p = new Produit();
                 p.setId(rs.getInt("id"));
-                p.setNom(rs.getString("nom"));
+                p.setNom(rs.getString("titre"));
                 p.setDescription(rs.getString("description"));
                 p.setPrix(rs.getDouble("prix"));
                 p.setVendeurId(rs.getInt("vendeur_id"));

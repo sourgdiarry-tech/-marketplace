@@ -1,22 +1,20 @@
 package com.marketplace.ui;
-
 import com.marketplace.dao.UtilisateurDAO;
 import com.marketplace.modele.Utilisateur;
 
 public class MainApp {
     public static void main(String[] args) {
-        Utilisateur u = new Utilisateur();
-        u.setNom("Awa");
-       u.setEmail("awa2@test.com");
-        u.setMotDePasse("1234");
-
         UtilisateurDAO dao = new UtilisateurDAO();
-        boolean ok = dao.inscrire(u);
 
-        if (ok) {
-            System.out.println("INSCRIPTION REUSSIE !");
+        // Test CONNEXION avec Awa
+        String emailTest = "awa2@test.com";
+      String motDePasseTest = "1234";
+
+        Utilisateur u = dao.trouverParEmail(emailTest);
+        if (u != null && u.getMotDePasse().equals(motDePasseTest)) {
+            System.out.println("CONNEXION REUSSIE ! Bienvenue " + u.getNom());
         } else {
-            System.out.println("ECHEC");
+            System.out.println("ECHEC CONNEXION : email ou mot de passe incorrect");
         }
     }
 }

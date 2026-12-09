@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import com.marketplace.dao.Connexion;
 import com.marketplace.modele.Utilisateur;
-@SuppressWarnings("unused")
+
 public class UtilisateurDAO {
     public boolean inscrire(Utilisateur u) {
         try (Connection c = Connexion.getConnection()) {

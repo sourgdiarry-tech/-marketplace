@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+actor Client as C
+actor Vendeur as V
+actor Admin as A
+
+rectangle "Place de marché multi-vendeurs" {
+  usecase "Consulter produits" as UC1
+  usecase "Rechercher produit" as UC2
+  usecase "Faire une offre" as UC3
+  usecase "Passer commande" as UC4
+  usecase "Payer commande" as UC5
+  usecase "Laisser un avis" as UC6
+  usecase "Suivre ses commandes" as UC7
+  usecase "Ajouter produit" as UC8
+  usecase "Modifier produit" as UC9
+  usecase "Accepter / Refuser offre" as UC10
+  usecase "Gérer utilisateurs" as UC11
+  usecase "Gérer catégories" as UC12
+  usecase "Consulter transactions" as UC13
+}
+
+C --> UC1
+C --> UC2
+C --> UC3
+C --> UC4
+C --> UC5
+C --> UC6
+C --> UC7
+V --> UC8
+V --> UC9
+V --> UC10
+V --> UC7
+A --> UC11
+A --> UC12
+A --> UC13
+@enduml

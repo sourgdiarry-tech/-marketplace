@@ -55,7 +55,7 @@ public class ProduitDAO {
             + "o.prix, o.stock_physique - o.stock_reserve AS stock," 
             + "b.utilisateur_id AS vendeur_id "
             + "FROM produit p "
-            + "JOIN offre o ON o.produit_id = p.id AND o.active = 1 "
+            + "JOIN offre o ON o.produit_id = p.id AND o.actif= 1 "
             + "JOIN boutique b ON b.id = o.boutique_id";
             try (PreparedStatement ps = c.prepareStatement(sql) ;
                     ResultSet rs = ps.executeQuery()) {

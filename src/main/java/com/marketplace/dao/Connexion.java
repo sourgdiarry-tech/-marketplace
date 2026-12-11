@@ -22,9 +22,12 @@ public class Connexion {
         String url = config.getProperty("db.url");
         String user = config.getProperty("db.user");
         String password = config.getProperty("db.password");
-        if (url == null || user == null || password == null) {
-            throw new SQLException("La configuration de la base de donnees est incomplete");
-        }
+       if (url == null || url.isBlank()
+        || user == null || user.isBlank()
+        || password == null || password.isBlank()) {
+    throw new SQLException(
+        "La configuration de la base de donnees est incomplete");
+}
         return DriverManager.getConnection(url, user, password);
     }
 }

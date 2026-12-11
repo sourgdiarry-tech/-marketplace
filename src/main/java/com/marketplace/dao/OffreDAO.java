@@ -1,19 +1,26 @@
 package com.marketplace.dao;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
 public class OffreDAO {
-        public void proposerOffre(int idProduit, int idAcheteur, int prixPropose) {
+
+    public boolean proposerOffre(int idProduit, int idAcheteur, int prixPropose) {
+
         String sql = "INSERT INTO offre (id_produit, id_acheteur, prix_propose, statut) VALUES (?, ?, ?, 'en_attente')";
-        try {
-            Connection conn = Connexion.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
+
+        try (Connection conn = Connexion.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, idProduit);
             ps.setInt(2, idAcheteur);
             ps.setInt(3, prixPropose);
-            ps.executeUpdate();
-            System.out.println("Offre envoyée !");
-        } catch (Exception e) {
+
+            int resultat = ps.executeUpdate();
+            return resultat > 0;
+        } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
     }
 }

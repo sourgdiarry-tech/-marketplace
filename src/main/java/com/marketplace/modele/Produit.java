@@ -6,7 +6,8 @@ public class Produit {
     private String description;
     private double prix;
     private int vendeurId;
-
+    private int stock; // Ajout du champ stock
+    private int categorieId; // Ajout du champ categorieId
     public Produit() {}
 
     public Produit(String nom, String description, double prix, int vendeurId) {
@@ -30,4 +31,10 @@ public class Produit {
 
     public int getVendeurId() { return vendeurId; }
     public void setVendeurId(int vendeurId) { this.vendeurId = vendeurId; }
+
+    public int getStock() { return stock; }
+    public void setStock(int stock) { this.stock = stock; }
+
+    public int getCategorieId() { return categorieId; }
+    public void setCategorieId(int categorieId) { this.categorieId = categorieId; }
 }

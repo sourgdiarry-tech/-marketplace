@@ -1,0 +1,56 @@
+
+============================================================
+         DIAGRAMME DE SEQUENCE — PASSER UNE COMMANDE
+============================================================
+
+@startuml
+actor Acheteur
+boundary "Interface Marketplace" as Interface
+control "ServiceCommande" as ServiceCommande
+entity "ProduitDAO" as ProduitDAO
+entity "CommandeDAO" as CommandeDAO
+database "Base de données MySQL" as BD
+
+Acheteur -> Interface : Sélectionner un produit et une quantité
+Acheteur -> Interface : Valider le panier
+Interface -> ServiceCommande : passerCommande(produitId, quantite, acheteurId)
+
+ServiceCommande -> ProduitDAO : rechercherProduit(produitId)
+ProduitDAO -> BD : SELECT produit et offre
+BD --> ProduitDAO : Informations du produit
+ProduitDAO --> ServiceCommande : Produit trouvé
+
+ServiceCommande -> ProduitDAO : verifierStock(produitId, quantite)
+ProduitDAO -> BD : Lire le stock disponible
+BD --> ProduitDAO : Stock disponible
+ProduitDAO --> ServiceCommande : Résultat de vérification
+
+alt Stock suffisant
+    ServiceCommande -> CommandeDAO : creerCommande(acheteurId, montant)
+    CommandeDAO -> BD : INSERT commande
+    BD --> CommandeDAO : Identifiant de commande
+
+    ServiceCommande -> CommandeDAO : ajouterLigneCommande(commandeId, produitId, quantite)
+    CommandeDAO -> BD : INSERT ligne_commande
+    BD --> CommandeDAO : Confirmation
+
+    ServiceCommande -> ProduitDAO : reserverStock(produitId, quantite)
+    ProduitDAO -> BD : UPDATE stock réservé
+    BD --> ProduitDAO : Mise à jour effectuée
+
+    ServiceCommande --> Interface : Commande créée
+    Interface --> Acheteur : Afficher la confirmation de commande
+else Stock insuffisant
+    ServiceCommande --> Interface : Signaler stock insuffisant
+    Interface --> Acheteur : Afficher un message d'erreur
+end
+
+@enduml
+
+
+NOTES IMPORTANTES
+- Les noms ServiceCommande, ProduitDAO, CommandeDAO et les opérations sont des noms de représentation.
+  Adaptez-les aux noms réellement présents dans votre code Java.
+- Vérifiez les noms exacts des tables et colonnes dans schema.sql avant la soutenance.
+- Le diagramme de séquence représente le scénario « Passer une commande ».
+- Le paiement est représenté comme un cas d'utilisation dans le premier diagramme.

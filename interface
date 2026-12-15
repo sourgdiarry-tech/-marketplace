@@ -1,0 +1,399 @@
+package com.marketplace.ui;
+
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+
+public class MarketplaceApp extends JFrame {
+
+    private final CardLayout cardLayout = new CardLayout();
+    private final JPanel contenu = new JPanel(cardLayout);
+
+    private final Color bleu = new Color(25, 55, 95);
+    private final Color fond = new Color(245, 247, 250);
+
+    public MarketplaceApp() {
+        setTitle("ISEP Marketplace");
+        setSize(1100, 700);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        afficherConnexion();
+    }
+
+    // PAGE DE CONNEXION
+    private void afficherConnexion() {
+        JPanel page = new JPanel(new GridBagLayout());
+        page.setBackground(fond);
+
+        JPanel formulaire = new JPanel();
+        formulaire.setPreferredSize(new Dimension(380, 350));
+        formulaire.setBackground(Color.WHITE);
+        formulaire.setBorder(new EmptyBorder(30, 35, 30, 35));
+        formulaire.setLayout(new BoxLayout(formulaire, BoxLayout.Y_AXIS));
+
+        JLabel titre = new JLabel("ISEP MARKETPLACE");
+        titre.setFont(new Font("Arial", Font.BOLD, 25));
+        titre.setForeground(bleu);
+        titre.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JLabel sousTitre = new JLabel("Connectez-vous à votre compte");
+        sousTitre.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JTextField email = new JTextField();
+        JPasswordField motDePasse = new JPasswordField();
+
+        email.setMaximumSize(new Dimension(300, 40));
+        motDePasse.setMaximumSize(new Dimension(300, 40));
+
+        JButton connexion = new JButton("Se connecter");
+        connexion.setBackground(bleu);
+        connexion.setForeground(Color.WHITE);
+        connexion.setMaximumSize(new Dimension(300, 42));
+
+        formulaire.add(titre);
+        formulaire.add(Box.createVerticalStrut(15));
+        formulaire.add(sousTitre);
+        formulaire.add(Box.createVerticalStrut(30));
+        formulaire.add(new JLabel("Adresse e-mail"));
+        formulaire.add(email);
+        formulaire.add(Box.createVerticalStrut(15));
+        formulaire.add(new JLabel("Mot de passe"));
+        formulaire.add(motDePasse);
+        formulaire.add(Box.createVerticalStrut(25));
+        formulaire.add(connexion);
+
+        connexion.addActionListener(e -> {
+            if (email.getText().isBlank()
+                    || motDePasse.getPassword().length == 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Veuillez remplir tous les champs.");
+            } else {
+                afficherApplication();
+            }
+        });
+
+        page.add(formulaire);
+        setContentPane(page);
+        revalidate();
+        repaint();
+    }
+
+    // APPLICATION PRINCIPALE
+    private void afficherApplication() {
+        JPanel principal = new JPanel(new BorderLayout());
+
+        // MENU GAUCHE
+        JPanel menu = new JPanel();
+        menu.setPreferredSize(new Dimension(220, 0));
+        menu.setBackground(bleu);
+        menu.setLayout(new BoxLayout(menu, BoxLayout.Y_AXIS));
+        menu.setBorder(new EmptyBorder(25, 15, 20, 15));
+
+        JLabel logo = new JLabel("ISEP MARKETPLACE");
+        logo.setForeground(Color.WHITE);
+        logo.setFont(new Font("Arial", Font.BOLD, 18));
+        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        menu.add(logo);
+        menu.add(Box.createVerticalStrut(35));
+
+        ajouterBoutonMenu(menu, "Tableau de bord", "accueil");
+        ajouterBoutonMenu(menu, "Catalogue", "catalogue");
+        ajouterBoutonMenu(menu, "Panier", "panier");
+        ajouterBoutonMenu(menu, "Commandes", "commandes");
+        ajouterBoutonMenu(menu, "Espace vendeur", "vendeur");
+        ajouterBoutonMenu(menu, "Administration", "admin");
+
+        menu.add(Box.createVerticalGlue());
+
+        JButton quitter = new JButton("Déconnexion");
+        quitter.setMaximumSize(new Dimension(190, 40));
+        quitter.addActionListener(e -> afficherConnexion());
+        menu.add(quitter);
+
+        // BARRE DU HAUT
+        JPanel haut = new JPanel(new BorderLayout());
+        haut.setBackground(Color.WHITE);
+        haut.setBorder(new EmptyBorder(15, 25, 15, 25));
+
+        JLabel bienvenue = new JLabel("Bienvenue sur ISEP Marketplace");
+        bienvenue.setFont(new Font("Arial", Font.BOLD, 20));
+
+        JLabel profil = new JLabel("Utilisateur");
+        haut.add(bienvenue, BorderLayout.WEST);
+        haut.add(profil, BorderLayout.EAST);
+
+        // PAGES
+        contenu.setBackground(fond);
+        contenu.add(creerAccueil(), "accueil");
+        contenu.add(creerCatalogue(), "catalogue");
+        contenu.add(creerPanier(), "panier");
+        contenu.add(creerCommandes(), "commandes");
+        contenu.add(creerVendeur(), "vendeur");
+        contenu.add(creerAdmin(), "admin");
+
+        principal.add(menu, BorderLayout.WEST);
+
+        JPanel centre = new JPanel(new BorderLayout());
+        centre.add(haut, BorderLayout.NORTH);
+        centre.add(contenu, BorderLayout.CENTER);
+
+        principal.add(centre, BorderLayout.CENTER);
+
+        setContentPane(principal);
+        cardLayout.show(contenu, "accueil");
+        revalidate();
+        repaint();
+    }
+
+    private void ajouterBoutonMenu(JPanel menu,
+                                   String texte, String page) {
+        JButton bouton = new JButton(texte);
+        bouton.setMaximumSize(new Dimension(190, 45));
+        bouton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        bouton.setBackground(bleu);
+        bouton.setForeground(Color.WHITE);
+        bouton.setFocusPainted(false);
+        bouton.setBorderPainted(false);
+
+        bouton.addActionListener(e ->
+                cardLayout.show(contenu, page));
+
+        menu.add(bouton);
+        menu.add(Box.createVerticalStrut(10));
+    }
+
+    // TABLEAU DE BORD
+    private JPanel creerAccueil() {
+        JPanel panel = nouvellePage("Tableau de bord");
+
+        JPanel cartes = new JPanel(new GridLayout(1, 3, 15, 15));
+        cartes.setBackground(fond);
+
+        cartes.add(creerCarte("Produits", "120"));
+        cartes.add(creerCarte("Commandes", "35"));
+        cartes.add(creerCarte("Vendeurs", "12"));
+
+        panel.add(cartes, BorderLayout.NORTH);
+
+        JLabel message = new JLabel(
+                "Gérez vos produits, vos commandes et vos ventes.");
+        message.setFont(new Font("Arial", Font.PLAIN, 17));
+        panel.add(message, BorderLayout.CENTER);
+
+        return panel;
+    }
+
+    private JPanel creerCarte(String titre, String valeur) {
+        JPanel carte = new JPanel(new GridLayout(2, 1));
+        carte.setBackground(Color.WHITE);
+        carte.setBorder(new EmptyBorder(20, 20, 20, 20));
+
+        JLabel nom = new JLabel(titre);
+        JLabel nombre = new JLabel(valeur);
+
+        nom.setFont(new Font("Arial", Font.PLAIN, 16));
+        nombre.setFont(new Font("Arial", Font.BOLD, 28));
+        nombre.setForeground(bleu);
+
+        carte.add(nom);
+        carte.add(nombre);
+
+        return carte;
+    }
+
+    // CATALOGUE
+    private JPanel creerCatalogue() {
+        JPanel panel = nouvellePage("Catalogue des produits");
+
+        JPanel haut = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        haut.setBackground(fond);
+
+        JTextField recherche = new JTextField(20);
+        JButton chercher = new JButton("Rechercher");
+        JButton ajouter = new JButton("Ajouter au panier");
+
+        haut.add(new JLabel("Rechercher un produit :"));
+        haut.add(recherche);
+        haut.add(chercher);
+        haut.add(ajouter);
+
+        String[] colonnes = {
+                "ID", "Produit", "Catégorie", "Prix (FCFA)", "Stock"
+        };
+
+        Object[][] donnees = {
+                {1, "Clavier USB", "Informatique", 7500, 15},
+                {2, "Souris sans fil", "Informatique", 5000, 20},
+                {3, "Sac à dos", "Accessoires", 12000, 8},
+                {4, "Écouteurs", "Électronique", 6500, 12}
+        };
+
+        JTable tableau = new JTable(
+                new DefaultTableModel(donnees, colonnes));
+
+        tableau.setRowHeight(30);
+
+        ajouter.addActionListener(e -> {
+            int ligne = tableau.getSelectedRow();
+
+            if (ligne == -1) {
+                JOptionPane.showMessageDialog(this,
+                        "Sélectionnez un produit.");
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Produit sélectionné. Le panier sera connecté ensuite.");
+            }
+        });
+
+        chercher.addActionListener(e -> {
+            JOptionPane.showMessageDialog(this,
+                    "Recherche : " + recherche.getText());
+        });
+
+        panel.add(haut, BorderLayout.NORTH);
+        panel.add(new JScrollPane(tableau), BorderLayout.CENTER);
+
+        return panel;
+    }
+
+    // PANIER
+    private JPanel creerPanier() {
+        JPanel panel = nouvellePage("Mon panier");
+
+        String[] colonnes = {
+                "Produit", "Quantité", "Prix unitaire", "Total"
+        };
+
+        Object[][] donnees = {
+                {"Clavier USB", 2, "7 500 FCFA", "15 000 FCFA"}
+        };
+
+        JTable tableau = new JTable(
+                new DefaultTableModel(donnees, colonnes));
+
+        tableau.setRowHeight(30);
+
+        JButton commander = new JButton("Valider la commande");
+
+        commander.addActionListener(e ->
+                JOptionPane.showMessageDialog(this,
+                        "La validation sera reliée au service de commande."));
+
+        panel.add(new JScrollPane(tableau), BorderLayout.CENTER);
+        panel.add(commander, BorderLayout.SOUTH);
+
+        return panel;
+    }
+
+    // COMMANDES
+    private JPanel creerCommandes() {
+        JPanel panel = nouvellePage("Mes commandes");
+
+        String[] colonnes = {
+                "N° commande", "Date", "Montant", "Statut"
+        };
+
+        Object[][] donnees = {
+                {1, "15/12/2026", "15 000 FCFA", "En préparation"},
+                {2, "14/12/2026", "12 000 FCFA", "Expédiée"}
+        };
+
+        JTable tableau = new JTable(
+                new DefaultTableModel(donnees, colonnes));
+
+        tableau.setRowHeight(30);
+        panel.add(new JScrollPane(tableau), BorderLayout.CENTER);
+
+        return panel;
+    }
+
+    // ESPACE VENDEUR
+    private JPanel creerVendeur() {
+        JPanel panel = nouvellePage("Espace vendeur");
+
+        JPanel formulaire = new JPanel(new GridLayout(4, 2, 10, 15));
+        formulaire.setBackground(fond);
+
+        JTextField nom = new JTextField();
+        JTextField prix = new JTextField();
+        JTextField stock = new JTextField();
+
+        formulaire.add(new JLabel("Nom du produit :"));
+        formulaire.add(nom);
+
+        formulaire.add(new JLabel("Prix (FCFA) :"));
+        formulaire.add(prix);
+
+        formulaire.add(new JLabel("Quantité en stock :"));
+        formulaire.add(stock);
+
+        JButton enregistrer = new JButton("Ajouter le produit");
+        formulaire.add(new JLabel(""));
+        formulaire.add(enregistrer);
+
+        enregistrer.addActionListener(e -> {
+            if (nom.getText().isBlank()
+                    || prix.getText().isBlank()
+                    || stock.getText().isBlank()) {
+                JOptionPane.showMessageDialog(this,
+                        "Remplissez tous les champs.");
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Produit prêt à être enregistré dans la base.");
+            }
+        });
+
+        panel.add(formulaire, BorderLayout.NORTH);
+
+        return panel;
+    }
+
+    // ADMINISTRATION
+    private JPanel creerAdmin() {
+        JPanel panel = nouvellePage("Administration");
+
+        String[] colonnes = {
+                "ID", "Utilisateur", "Rôle", "Statut"
+        };
+
+        Object[][] donnees = {
+                {1, "Client 1", "Client", "Actif"},
+                {2, "Vendeur 1", "Vendeur", "Actif"},
+                {3, "Admin", "Administrateur", "Actif"}
+        };
+
+        JTable tableau = new JTable(
+                new DefaultTableModel(donnees, colonnes));
+
+        tableau.setRowHeight(30);
+
+        panel.add(new JScrollPane(tableau), BorderLayout.CENTER);
+
+        return panel;
+    }
+
+    // STRUCTURE COMMUNE DES PAGES
+    private JPanel nouvellePage(String titre) {
+        JPanel panel = new JPanel(new BorderLayout(15, 20));
+        panel.setBackground(fond);
+        panel.setBorder(new EmptyBorder(25, 25, 25, 25));
+
+        JLabel titrePage = new JLabel(titre);
+        titrePage.setFont(new Font("Arial", Font.BOLD, 24));
+        titrePage.setForeground(bleu);
+
+        panel.add(titrePage, BorderLayout.NORTH);
+
+        return panel;
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            MarketplaceApp app = new MarketplaceApp();
+            app.setVisible(true);
+        });
+    }
+}

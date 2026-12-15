@@ -1,0 +1,60 @@
+============================================================
+          DIAGRAMME DE CAS D'UTILISATION
+============================================================
+
+@startuml
+left to right direction
+
+actor Visiteur
+actor Acheteur
+actor Vendeur
+actor Administrateur
+
+rectangle "Plateforme Marketplace" {
+  usecase "Consulter les produits" as UC1
+  usecase "Rechercher un produit" as UC2
+  usecase "Créer un compte" as UC3
+  usecase "S'authentifier" as UC4
+
+  usecase "Passer une commande" as UC5
+  usecase "Payer une commande" as UC6
+  usecase "Consulter ses commandes" as UC7
+
+  usecase "Gérer les produits" as UC8
+  usecase "Gérer les offres et les stocks" as UC9
+  usecase "Consulter les commandes reçues" as UC10
+
+  usecase "Gérer les utilisateurs" as UC11
+  usecase "Gérer la plateforme" as UC12
+
+  usecase "Vérifier la disponibilité du stock" as UC13
+  usecase "Calculer le montant de la commande" as UC14
+}
+
+Visiteur --> UC1
+Visiteur --> UC2
+Visiteur --> UC3
+Visiteur --> UC4
+
+Acheteur --> UC1
+Acheteur --> UC2
+Acheteur --> UC4
+Acheteur --> UC5
+Acheteur --> UC6
+Acheteur --> UC7
+
+Vendeur --> UC4
+Vendeur --> UC8
+Vendeur --> UC9
+Vendeur --> UC10
+
+Administrateur --> UC4
+Administrateur --> UC11
+Administrateur --> UC12
+
+UC5 .> UC13 : <<include>>
+UC5 .> UC14 : <<include>>
+UC6 .> UC4 : <<include>>
+
+@enduml
+

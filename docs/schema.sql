@@ -5,12 +5,17 @@ CREATE TABLE utilisateur (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nom VARCHAR(100) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
-  mot_de_passe VARCHAR(255) NOT NULL,
+  mot_de_passe_hache VARCHAR(255) NOT NULL,
+  sel VARCHAR(64) NOT NULL,
   role ENUM('CLIENT','VENDEUR','ADMIN') NOT NULL,
+  admin_unique TINYINT GENERATED ALWAYS AS (
+    CASE WHEN role = 'ADMIN' THEN 1 ELSE NULL END
+  ) STORED,
   telephone VARCHAR(20),
   adresse VARCHAR(255),
   est_actif BOOLEAN DEFAULT TRUE,
-  date_creation DATETIME DEFAULT CURRENT_TIMESTAMP
+  date_creation DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_utilisateur_admin_unique (admin_unique)
 );
 
 CREATE TABLE categorie (

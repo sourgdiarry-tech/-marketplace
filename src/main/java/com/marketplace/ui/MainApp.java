@@ -2,6 +2,7 @@ package com.marketplace.ui;
 
 import com.marketplace.dao.PanierDAO;
 import com.marketplace.dao.ProduitDAO;
+import com.marketplace.dao.TableauDeBordDAO;
 import com.marketplace.dao.UtilisateurDAO;
 import com.marketplace.modele.Panier;
 import com.marketplace.modele.Produit;
@@ -17,13 +18,17 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class MainApp extends JFrame {
-    private final Color navy = new Color(25, 55, 95);
+    private final Color navy = new Color(23, 43, 77);
+    private final Color accent = new Color(20, 150, 129);
     private final Color background = new Color(244, 247, 251);
+    private final Color borderColor = new Color(224, 231, 239);
+    private final Color muted = new Color(99, 115, 129);
     private final CardLayout cards = new CardLayout();
     private final JPanel content = new JPanel(cards);
     private final UtilisateurDAO utilisateurDAO = new UtilisateurDAO();
     private final ProduitDAO produitDAO = new ProduitDAO();
     private final PanierDAO panierDAO = new PanierDAO();
+    private final TableauDeBordDAO tableauDeBordDAO = new TableauDeBordDAO();
     private final DecimalFormat money = new DecimalFormat("#,##0.00");
 
     private Utilisateur utilisateur;
@@ -45,29 +50,34 @@ public class MainApp extends JFrame {
         JPanel page = new JPanel(new GridBagLayout());
         page.setBackground(background);
         JPanel form = new JPanel();
-        form.setPreferredSize(new Dimension(400, 390));
+        form.setPreferredSize(new Dimension(420, 420));
         form.setBackground(Color.WHITE);
-        form.setBorder(new EmptyBorder(30, 40, 30, 40));
+        form.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(borderColor),
+                new EmptyBorder(34, 45, 32, 45)));
         form.setLayout(new BoxLayout(form, BoxLayout.Y_AXIS));
 
         JLabel title = new JLabel("ISEP MARKETPLACE");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        title.setFont(new Font("Segoe UI", Font.BOLD, 26));
         title.setForeground(navy);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel subtitle = new JLabel("Connexion à votre compte");
         subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        subtitle.setForeground(muted);
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JTextField email = field();
-        JPasswordField password = new JPasswordField();
-        password.setMaximumSize(new Dimension(320, 42));
-        password.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        JPasswordField password = passwordField();
 
         JButton login = primaryButton("Se connecter");
-        login.setMaximumSize(new Dimension(320, 42));
+        login.setMaximumSize(new Dimension(320, 46));
+        login.setPreferredSize(new Dimension(320, 46));
+        login.setAlignmentX(Component.LEFT_ALIGNMENT);
         JButton register = secondaryButton("Créer un compte");
-        register.setMaximumSize(new Dimension(320, 42));
+        register.setMaximumSize(new Dimension(320, 44));
+        register.setPreferredSize(new Dimension(320, 44));
+        register.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         form.add(title);
         form.add(Box.createVerticalStrut(8));
@@ -116,7 +126,7 @@ public class MainApp extends JFrame {
     private void showRegistrationForm(boolean adminDisponible) {
         JTextField name = field();
         JTextField email = field();
-        JPasswordField password = new JPasswordField();
+        JPasswordField password = passwordField();
         JComboBox<String> role = adminDisponible
                 ? new JComboBox<>(new String[]{"CLIENT", "VENDEUR", "ADMIN"})
                 : new JComboBox<>(new String[]{"CLIENT", "VENDEUR"});
@@ -246,13 +256,18 @@ public class MainApp extends JFrame {
 
         JPanel top = new JPanel(new BorderLayout());
         top.setBackground(Color.WHITE);
-        top.setBorder(new EmptyBorder(15, 25, 15, 25));
         JLabel welcome = new JLabel("Bienvenue, " + utilisateur.getNom());
         welcome.setFont(new Font("Segoe UI", Font.BOLD, 19));
         JLabel role = new JLabel(utilisateur.getRole());
-        role.setForeground(navy);
+        role.setForeground(accent.darker());
+        role.setOpaque(true);
+        role.setBackground(new Color(229, 246, 242));
+        role.setBorder(new EmptyBorder(6, 12, 6, 12));
         top.add(welcome, BorderLayout.WEST);
         top.add(role, BorderLayout.EAST);
+        top.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 1, 0, borderColor),
+                new EmptyBorder(15, 25, 15, 25)));
 
         content.removeAll();
         content.setBackground(background);
@@ -279,11 +294,23 @@ public class MainApp extends JFrame {
         JButton button = new JButton(text);
         button.setMaximumSize(new Dimension(190, 44));
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
-        button.setBackground(navy);
+        button.setBackground(new Color(32, 54, 86));
         button.setForeground(Color.WHITE);
         button.setFont(new Font("Segoe UI", Font.BOLD, 13));
         button.setFocusPainted(false);
         button.setBorderPainted(false);
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                button.setBackground(new Color(43, 70, 108));
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                button.setBackground(new Color(32, 54, 86));
+            }
+        });
         button.addActionListener(e -> cards.show(content, card));
         menu.add(button);
         menu.add(Box.createVerticalStrut(8));
@@ -291,11 +318,103 @@ public class MainApp extends JFrame {
 
     private JPanel createDashboard() {
         JPanel page = page("Tableau de bord");
-        JLabel text = new JLabel("Retrouvez les produits disponibles et gérez votre panier.");
-        text.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        text.setBorder(new EmptyBorder(30, 10, 10, 10));
-        page.add(text, BorderLayout.CENTER);
+        JPanel center = new JPanel(new BorderLayout(10, 15));
+        center.setBackground(background);
+
+        JLabel greeting = new JLabel(
+                "Bonjour " + utilisateur.getNom() + ", voici un résumé de votre espace.");
+        greeting.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+
+        JLabel status = new JLabel("Chargement des indicateurs...");
+        status.setForeground(new Color(90, 100, 115));
+
+        JPanel cards = new JPanel(new GridLayout(2, 2, 15, 15));
+        cards.setBackground(background);
+        cards.add(createStatCard("Chargement...", "—", ""));
+
+        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        toolbar.setBackground(background);
+        JButton refresh = secondaryButton("Actualiser");
+        refresh.addActionListener(e -> loadDashboard(cards, status));
+        toolbar.add(refresh);
+
+        JPanel top = new JPanel(new BorderLayout(0, 8));
+        top.setBackground(background);
+        top.add(greeting, BorderLayout.NORTH);
+        top.add(status, BorderLayout.SOUTH);
+        center.add(top, BorderLayout.NORTH);
+        center.add(cards, BorderLayout.CENTER);
+        center.add(toolbar, BorderLayout.SOUTH);
+        page.add(center, BorderLayout.CENTER);
+
+        loadDashboard(cards, status);
         return page;
+    }
+
+    private JPanel createStatCard(String title, String value, String description) {
+        JPanel card = new JPanel();
+        card.setBackground(Color.WHITE);
+        card.setBorder(BorderFactory.createLineBorder(borderColor));
+        card.setLayout(new BorderLayout());
+
+        JLabel heading = new JLabel(title);
+        heading.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        heading.setForeground(muted);
+        JLabel number = new JLabel(value);
+        number.setFont(new Font("Segoe UI", Font.BOLD, 28));
+        number.setForeground(accent.darker());
+        JLabel details = new JLabel(description);
+        details.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        details.setForeground(muted);
+
+        JPanel body = new JPanel();
+        body.setBackground(Color.WHITE);
+        body.setBorder(new EmptyBorder(18, 20, 18, 20));
+        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
+        body.add(heading);
+        body.add(Box.createVerticalStrut(12));
+        body.add(number);
+        body.add(Box.createVerticalStrut(6));
+        body.add(details);
+
+        JPanel marker = new JPanel();
+        marker.setBackground(accent);
+        marker.setPreferredSize(new Dimension(5, 0));
+        card.add(marker, BorderLayout.WEST);
+        card.add(body, BorderLayout.CENTER);
+        return card;
+    }
+
+    private void loadDashboard(JPanel cards, JLabel status) {
+        status.setText("Mise à jour des indicateurs...");
+        SwingWorker<List<TableauDeBordDAO.Indicateur>, Void> worker = new SwingWorker<>() {
+            @Override
+            protected List<TableauDeBordDAO.Indicateur> doInBackground() throws Exception {
+                return tableauDeBordDAO.charger(utilisateur.getId(), utilisateur.getRole());
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    List<TableauDeBordDAO.Indicateur> indicateurs = get();
+                    cards.removeAll();
+                    for (TableauDeBordDAO.Indicateur indicateur : indicateurs) {
+                        cards.add(createStatCard(indicateur.titre(),
+                                String.format("%,d", indicateur.valeur()),
+                                indicateur.description()));
+                    }
+                    status.setText("Données actualisées.");
+                    cards.revalidate();
+                    cards.repaint();
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    status.setText("Actualisation interrompue.");
+                } catch (ExecutionException ex) {
+                    status.setText(messageAvecCause("Impossible de charger le tableau de bord.", ex));
+                }
+            }
+        };
+        worker.execute();
     }
 
     private JPanel createCatalog() {
@@ -317,15 +436,14 @@ public class MainApp extends JFrame {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         JTable table = new JTable(model);
-        table.setRowHeight(32);
-        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+        styleTable(table);
 
         searchButton.addActionListener(e -> loadCatalog(model, search.getText().trim()));
         addButton.addActionListener(e -> addSelectedToCart(table, model));
         loadCatalog(model, "");
 
         page.add(toolbar, BorderLayout.NORTH);
-        page.add(new JScrollPane(table), BorderLayout.CENTER);
+        page.add(tableScrollPane(table), BorderLayout.CENTER);
         return page;
     }
 
@@ -400,7 +518,7 @@ public class MainApp extends JFrame {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         JTable table = new JTable(model);
-        table.setRowHeight(32);
+        styleTable(table);
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         actions.setBackground(background);
@@ -438,7 +556,7 @@ public class MainApp extends JFrame {
         loadCart(model);
 
         page.add(actions, BorderLayout.NORTH);
-        page.add(new JScrollPane(table), BorderLayout.CENTER);
+        page.add(tableScrollPane(table), BorderLayout.CENTER);
         return page;
     }
 
@@ -505,7 +623,9 @@ public class MainApp extends JFrame {
         JPanel page = page("Administration");
         JPanel details = new JPanel(new GridLayout(0, 1, 8, 8));
         details.setBackground(Color.WHITE);
-        details.setBorder(new EmptyBorder(24, 24, 24, 24));
+        details.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(borderColor),
+                new EmptyBorder(24, 24, 24, 24)));
         JLabel status = new JLabel("Session administrateur active");
         status.setFont(new Font("Segoe UI", Font.BOLD, 18));
         status.setForeground(navy);
@@ -531,7 +651,28 @@ public class MainApp extends JFrame {
     private JTextField field() {
         JTextField field = new JTextField();
         field.setMaximumSize(new Dimension(320, 42));
+        field.setPreferredSize(new Dimension(320, 42));
+        field.setAlignmentX(Component.LEFT_ALIGNMENT);
         field.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        field.setBackground(new Color(250, 252, 254));
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(borderColor),
+                new EmptyBorder(8, 10, 8, 10)));
+        field.setCaretColor(accent);
+        return field;
+    }
+
+    private JPasswordField passwordField() {
+        JPasswordField field = new JPasswordField();
+        field.setMaximumSize(new Dimension(320, 42));
+        field.setPreferredSize(new Dimension(320, 42));
+        field.setAlignmentX(Component.LEFT_ALIGNMENT);
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        field.setBackground(new Color(250, 252, 254));
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(borderColor),
+                new EmptyBorder(8, 10, 8, 10)));
+        field.setCaretColor(accent);
         return field;
     }
 
@@ -544,10 +685,23 @@ public class MainApp extends JFrame {
 
     private JButton primaryButton(String text) {
         JButton button = new JButton(text);
-        button.setBackground(navy);
+        button.setBackground(accent);
         button.setForeground(Color.WHITE);
         button.setFont(new Font("Segoe UI", Font.BOLD, 13));
         button.setFocusPainted(false);
+        button.setBorder(new EmptyBorder(10, 16, 10, 16));
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                button.setBackground(accent.darker());
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                button.setBackground(accent);
+            }
+        });
         return button;
     }
 
@@ -557,7 +711,38 @@ public class MainApp extends JFrame {
         button.setForeground(navy);
         button.setFont(new Font("Segoe UI", Font.BOLD, 13));
         button.setFocusPainted(false);
+        button.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(borderColor),
+                new EmptyBorder(9, 15, 9, 15)));
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return button;
+    }
+
+    private void styleTable(JTable table) {
+        table.setRowHeight(38);
+        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        table.setForeground(navy);
+        table.setSelectionBackground(new Color(224, 243, 239));
+        table.setSelectionForeground(navy);
+        table.setGridColor(borderColor);
+        table.setShowVerticalLines(false);
+        table.setFillsViewportHeight(true);
+        table.setIntercellSpacing(new Dimension(0, 1));
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        javax.swing.table.JTableHeader header = table.getTableHeader();
+        header.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        header.setBackground(navy);
+        header.setForeground(Color.WHITE);
+        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 40));
+        header.setReorderingAllowed(false);
+    }
+
+    private JScrollPane tableScrollPane(JTable table) {
+        JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.setBorder(BorderFactory.createLineBorder(borderColor));
+        scrollPane.getViewport().setBackground(Color.WHITE);
+        return scrollPane;
     }
 
     private void showError(String message) {
